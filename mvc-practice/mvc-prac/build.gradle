@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'mvc-prac'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    /* Spring Boot 기본 (Tomcat 내장 포함) */
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    /* JSP 구동용 Jasper */
+    implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'
+
+    /* JSTL (Jakarta 버전) */
+    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.0'
+    implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
+
+    /* Log */
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
